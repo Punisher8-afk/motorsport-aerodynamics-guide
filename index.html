@@ -55,9 +55,9 @@
     .button:hover { transform: translateY(-2px); background: #e72e48; }
     .quiet-link { color: #d3dded; font-size: 11px; font-weight: 800; }
     .quiet-link:hover { color: var(--blue); }
-    .hero-art { min-width: 0; padding: 10px; border: 1px solid rgb(206 220 243 / 18%); background: linear-gradient(145deg, rgb(23 35 56 / 82%), rgb(9 15 25 / 70%)); box-shadow: 0 30px 80px rgb(0 0 0 / 28%); transform: skewY(-2deg); }
-    .hero-art-inner { min-height: 300px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, #1c3150, #0e1725 69%); transform: skewY(2deg); }
-    .hero-art svg { width: 100%; }
+    .hero-art { min-width: 0; margin: 0; padding: 10px; border: 1px solid rgb(206 220 243 / 18%); background: linear-gradient(145deg, rgb(23 35 56 / 82%), rgb(9 15 25 / 70%)); box-shadow: 0 30px 80px rgb(0 0 0 / 28%); transform: skewY(-2deg); }
+    .hero-art-inner { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #101722; transform: skewY(2deg); }
+    .hero-art-inner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
     .hero-art-caption { display: flex; justify-content: space-between; gap: 10px; padding: 12px 4px 2px; color: #aebdd4; font: 8px var(--mono); letter-spacing: .09em; text-transform: uppercase; transform: skewY(2deg); }
     .section { padding: 76px 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 28px; }
@@ -73,8 +73,13 @@
     .principle p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
     .strip { padding: 55px 0 65px; background: #0d1523; }
     .vehicle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
-    .vehicle-card { min-height: 210px; padding: 21px; border: 1px solid var(--line); background: linear-gradient(145deg, #162238, #101722); }
-    .vehicle-card > span { color: var(--red); }
+    .vehicle-card { min-height: 0; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(145deg, #162238, #101722); }
+    .vehicle-card-photo { position: relative; overflow: hidden; aspect-ratio: 16 / 9; margin: 0; background: #0c1421; }
+    .vehicle-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+    .vehicle-card:hover .vehicle-card-photo img { transform: scale(1.035); }
+    .vehicle-photo-tag { position: absolute; right: 10px; bottom: 10px; padding: 5px 8px; background: rgb(8 13 22 / 82%); color: #e6edf7; font-size: 8px; }
+    .vehicle-card-copy { padding: 17px 20px 20px; }
+    .vehicle-card-copy > span { color: var(--red); }
     .vehicle-card h3 { margin: 10px 0 7px; font-size: 19px; }
     .vehicle-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
     .impact { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
@@ -96,14 +101,17 @@
     .aero-speed-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 9px; }
     .aero-speed-row input { width: 100%; accent-color: var(--red); }
     .aero-speed-output { min-width: 74px; color: white; font: 700 13px var(--mono); text-align: right; }
-    .aero-scene { overflow: hidden; padding: 8px 14px 0; background: radial-gradient(ellipse at 50% 30%, #1c3150, #101a2d 68%); }
-    .aero-scene svg { width: 100%; height: auto; display: block; }
-    .aero-flow-line { stroke: #77a6ff; stroke-dasharray: 4 13; stroke-linecap: round; animation: aero-flow var(--flow-duration, 4s) linear infinite; }
+    .aero-scene { overflow: hidden; padding: 14px 14px 0; background: radial-gradient(ellipse at 50% 30%, #1c3150, #101a2d 68%); }
+    .aero-vehicle-stage { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid rgb(206 220 243 / 22%); background: #101722; }
+    .aero-vehicle-stage > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+    .aero-vehicle-stage::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 13 22 / 28%), transparent 25%, transparent 68%, rgb(8 13 22 / 48%)); content: ""; pointer-events: none; }
+    .aero-flow-overlay { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+    .aero-flow-line { stroke: #9bc0ff; stroke-dasharray: 4 15; stroke-linecap: round; opacity: .8; animation: aero-flow var(--flow-duration, 4s) linear infinite; }
     .aero-flow-line:nth-child(2n) { stroke: #80dbc9; animation-delay: -.8s; }
-    .aero-flow-line:nth-child(3n) { stroke: #ff8a86; animation-delay: -1.6s; }
+    .aero-flow-line:nth-child(3n) { stroke: #ffaaa3; animation-delay: -1.6s; }
     @keyframes aero-flow { to { stroke-dashoffset: -68; } }
     .aero-ground { stroke: #465977; stroke-dasharray: 5 9; }
-    .aero-scene-caption { display: flex; justify-content: space-between; gap: 12px; padding: 0 7px 12px; color: #aebdd4; font: 8px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+    .aero-scene-caption { display: flex; justify-content: space-between; gap: 12px; padding: 9px 7px 12px; color: #aebdd4; font: 8px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
     .aero-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 22px 18px; }
     .aero-metric { min-width: 0; padding: 13px; border: 1px solid var(--line); background: #152139; }
     .aero-metric span { display: block; color: #aebdd4; font: 8px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -124,15 +132,22 @@
     .takeaway { padding: 30px; border-left: 3px solid var(--red); background: linear-gradient(100deg, #18253b, #101724); }
     .takeaway h3 { margin: 0 0 8px; font-size: 19px; }
     .takeaway p { max-width: 800px; margin: 0; color: var(--muted); font-size: 12px; }
+    .photo-credits { padding: 25px 0; border-top: 1px solid var(--line); background: #0b111c; }
+    .photo-credits h2 { margin: 0 0 7px; color: #d7e0f0; font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .photo-credits p { margin: 0 0 12px; color: var(--muted); font-size: 9px; }
+    .photo-credits ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
+    .photo-credits li { color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .photo-credits a { color: #d7e0f0; text-decoration: underline; text-underline-offset: 2px; }
     .footer { padding: 28px 0; border-top: 1px solid var(--line); background: #070b12; color: var(--muted); font-size: 10px; }
     .footer .wrap { display: flex; justify-content: space-between; gap: 12px; }
     @media (max-width: 760px) {
       .hero-grid { grid-template-columns: 1fr; padding-block: 54px; }
       .hero-art { max-width: 620px; }
-      .hero-art-inner { min-height: 220px; }
+      .hero-art-inner { min-height: 0; }
       .section-head { display: block; }
       .section-head > p { margin-top: 12px; }
       .principles, .vehicle-grid, .impact { grid-template-columns: 1fr; }
+      .photo-credits ul { grid-template-columns: 1fr; }
       .nav { display: none; }
     }
     @media (max-width: 560px) {
@@ -176,58 +191,9 @@
           <p>Why do Formula 1 cars need wings? Why do ordinary cars try to slip through the air? And how can a truck save energy on the highway? Get clear, visual answers without needing an engineering degree.</p>
           <div class="hero-actions"><a class="button" href="#live-demo">Start the live demo <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#basics">Learn the basics first ↗</a></div>
         </div>
-        <div class="hero-art" role="img" aria-label="Illustration of airflow passing over a Formula 1 racing car">
-          <div class="hero-art-inner">
-            <svg viewBox="0 0 680 300" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="hero-car-paint" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0" stop-color="#ff6475"/>
-                  <stop offset=".48" stop-color="#f12c48"/>
-                  <stop offset="1" stop-color="#a91631"/>
-                </linearGradient>
-                <linearGradient id="hero-wheel-metal" x1="0" x2="1">
-                  <stop stop-color="#66768d"/>
-                  <stop offset=".5" stop-color="#d5deeb"/>
-                  <stop offset="1" stop-color="#71819a"/>
-                </linearGradient>
-              </defs>
-              <g fill="none" stroke-width="2">
-                <path d="M25 62H655M25 91H655M25 120H655M25 149H655" stroke="#70a0ff" stroke-dasharray="4 12"/>
-                <path d="M25 178H655" stroke="#83dbc4" stroke-dasharray="4 12"/>
-              </g>
-              <path d="M70 231H610" stroke="#465977" stroke-dasharray="5 9" stroke-width="2"/>
-              <g stroke="#8292a8" stroke-width="2">
-                <circle cx="229" cy="204" r="29" fill="#111821"/>
-                <circle cx="229" cy="204" r="19" fill="url(#hero-wheel-metal)"/>
-                <circle cx="229" cy="204" r="11" fill="#26354a"/>
-                <circle cx="229" cy="204" r="4" fill="#f3f6fb" stroke="none"/>
-                <circle cx="493" cy="204" r="27" fill="#111821"/>
-                <circle cx="493" cy="204" r="18" fill="url(#hero-wheel-metal)"/>
-                <circle cx="493" cy="204" r="10" fill="#26354a"/>
-                <circle cx="493" cy="204" r="4" fill="#f3f6fb" stroke="none"/>
-              </g>
-              <g stroke="#ffd9df" stroke-linejoin="round" stroke-width="2">
-                <path d="M220 174 200 157m19 37 44-27m221 10 10-29m-13 39-48-25" fill="none" stroke="#aab8ca" stroke-width="3"/>
-                <path d="M212 161v-18h8v24m300 0v-24h8v29" fill="#dc2944"/>
-                <path d="M132 154h77v9h-77zM128 163h7v24h-7z" fill="#d92742"/>
-                <path d="M191 184 218 178 239 168 277 167 313 151 339 132Q350 124 369 128L395 135 423 157 458 162 481 167 516 169 548 178 565 181 575 185 576 191 545 193 515 189 480 189 452 183 417 183 393 187 363 188 341 183 310 184 282 191 255 191 239 183 217 188 191 189Z" fill="url(#hero-car-paint)"/>
-                <path d="m267 169 39-3 32-13 31 1 32 10-21 7-44 1-27 12h-38z" fill="#bf1f39" stroke="none"/>
-                <path d="M340 151q11-20 29-20h15l19 20z" fill="#121d2c"/>
-                <path d="M346 150q17-13 43-7l10 9" fill="none" stroke="#f7c8ce" stroke-width="3"/>
-                <path d="m348 149 2-17q1-7 8-7h4l-2 23m-17-1q20-26 48-15" fill="none" stroke="#f0f3f8" stroke-linecap="round" stroke-width="4"/>
-                <path d="m374 138 5-12h14l8 13" fill="#e2e8f0"/>
-                <path d="M146 154v-28h7v29m49 0v-18h7v18" fill="#ff5268"/>
-                <path d="M141 125h74v8h-74zm398 61 49-3v7h-49zm12-12h38v5h-38z" fill="#ff7180"/>
-                <path d="m165 175 24-2m286-6 28 5" fill="none" stroke="#ffe4e7" stroke-width="3"/>
-              </g>
-              <g fill="#d8e2f0" font-family="monospace" font-size="8" letter-spacing="1.5">
-                <text x="284" y="179">AERO LAB</text>
-              </g>
-              <text x="33" y="42" fill="#aebdd4" font-family="monospace" font-size="10" letter-spacing="2">AIRFLOW IN</text>
-              <text x="516" y="258" fill="#aebdd4" font-family="monospace" font-size="10" letter-spacing="2">TRACK OUT</text>
-            </svg>
-          </div>
-          <div class="hero-art-caption"><span>Air is invisible. Its effects are not.</span><span>01 / 03</span></div>
+        <div class="hero-art">
+          <div class="hero-art-inner"><img src="assets/vehicles/formula-1.jpg" alt="Mercedes-AMG Formula 1 car on track at the 2023 Austrian Grand Prix" width="1280" height="720" fetchpriority="high" decoding="async"></div>
+          <div class="hero-art-caption"><span>Mercedes-AMG · Austrian GP 2023</span><span>01 / 03</span></div>
         </div>
       </div>
     </section>
@@ -247,16 +213,16 @@
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow mono">One atmosphere · three missions</div><h2 id="vehicles-title">Different wheels.<br><em>Different goals.</em></h2></div><p>There is no single best aerodynamic shape. Engineers design around what each vehicle has to do.</p></div>
         <div class="vehicle-grid">
-          <article class="vehicle-card"><span class="mono">Race · Formula 1</span><h3>Make cornering grip</h3><p>Wings and the floor generate substantial downforce to help tyres handle fast turns. Teams trade some straight-line speed for grip, stability, cooling, tyre life, and overtaking chances.</p></article>
-          <article class="vehicle-card"><span class="mono">Road · Passenger car</span><h3>Use less energy</h3><p>Road-car shapes generally aim to reduce drag and wind noise while staying stable, safe, comfortable, and practical. A road-legal car usually does not need F1 levels of downforce.</p></article>
-          <article class="vehicle-card"><span class="mono">Work · Commercial truck</span><h3>Save energy every mile</h3><p>A truck's tall front area meets a lot of air. Roof deflectors, trailer gaps, side skirts, and careful body design can reduce fuel or energy use over long routes. Payload, route, and weather matter too.</p></article>
+          <article class="vehicle-card"><figure class="vehicle-card-photo"><img src="assets/vehicles/formula-1.jpg" alt="Mercedes-AMG Formula 1 car racing at the 2023 Austrian Grand Prix" width="1280" height="720" loading="lazy" decoding="async"><figcaption class="vehicle-photo-tag mono">Austrian GP · 2023</figcaption></figure><div class="vehicle-card-copy"><span class="mono">Race · Formula 1</span><h3>Make cornering grip</h3><p>Wings and the floor generate substantial downforce to help tyres handle fast turns. Teams trade some straight-line speed for grip, stability, cooling, tyre life, and overtaking chances.</p></div></article>
+          <article class="vehicle-card"><figure class="vehicle-card-photo"><img src="assets/vehicles/road-car.jpg" alt="2023 Tesla Model S passenger car" width="1280" height="720" loading="lazy" decoding="async"><figcaption class="vehicle-photo-tag mono">Road car · 2023</figcaption></figure><div class="vehicle-card-copy"><span class="mono">Road · Passenger car</span><h3>Use less energy</h3><p>Road-car shapes generally aim to reduce drag and wind noise while staying stable, safe, comfortable, and practical. A road-legal car usually does not need F1 levels of downforce.</p></div></article>
+          <article class="vehicle-card"><figure class="vehicle-card-photo"><img src="assets/vehicles/commercial-truck.jpg" alt="Volvo FH Aero commercial truck and trailer, 2024 model" width="1280" height="720" loading="lazy" decoding="async"><figcaption class="vehicle-photo-tag mono">FH Aero · 2024</figcaption></figure><div class="vehicle-card-copy"><span class="mono">Work · Commercial truck</span><h3>Save energy every mile</h3><p>A truck's tall front area meets a lot of air. Roof deflectors, trailer gaps, side skirts, and careful body design can reduce fuel or energy use over long routes. Payload, route, and weather matter too.</p></div></article>
         </div>
       </div>
     </section>
 
     <section class="section lab-section" id="live-demo" aria-labelledby="demo-title">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow mono">Interactive · change one thing at a time</div><h2 id="demo-title">Put the air<br><em>to the test.</em></h2></div><p>Select a vehicle and adjust its speed. Watch the silhouette change and compare how the simple model's force estimates respond.</p></div>
+        <div class="section-head"><div><div class="eyebrow mono">Interactive · change one thing at a time</div><h2 id="demo-title">Put the air<br><em>to the test.</em></h2></div><p>Select a vehicle and adjust its speed. Watch the vehicle photo and airflow change, then compare how the simple model's force estimates respond.</p></div>
         <div class="aero-demo" id="aero-live-demo">
           <div class="aero-demo-heading"><div><span class="mono">The airflow simulator</span><h3>Change the speed. Feel the air.</h3></div><p>The moving streamlines are a visual aid. Read the model notes below before treating the estimates as real-world values.</p></div>
           <div class="aero-demo-controls">
@@ -268,36 +234,12 @@
             <label class="aero-control" for="aero-speed">Vehicle speed<span class="aero-speed-row"><input id="aero-speed" type="range" min="40" max="240" step="5" value="120"><output class="aero-speed-output" id="aero-speed-value" for="aero-speed">120 km/h</output></span></label>
           </div>
           <div class="aero-scene">
-            <svg viewBox="0 0 760 250" aria-hidden="true" focusable="false">
-              <g fill="none" stroke-width="2"><path class="aero-flow-line" d="M12 47H748"/><path class="aero-flow-line" d="M12 78H748"/><path class="aero-flow-line" d="M12 109H748"/><path class="aero-flow-line" d="M12 140H748"/></g>
-              <path class="aero-ground" d="M20 205H740" fill="none" stroke-width="2"/>
-              <defs>
-                <linearGradient id="demo-car-paint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff6475"/><stop offset=".5" stop-color="#f12c48"/><stop offset="1" stop-color="#a91631"/></linearGradient>
-                <linearGradient id="demo-wheel-metal" x1="0" x2="1"><stop stop-color="#66768d"/><stop offset=".5" stop-color="#d5deeb"/><stop offset="1" stop-color="#71819a"/></linearGradient>
-              </defs>
-              <g id="aero-shape-f1" stroke-linejoin="round" stroke-width="2">
-                <g stroke="#8292a8">
-                  <circle cx="249" cy="186" r="25" fill="#111821"/><circle cx="249" cy="186" r="16" fill="url(#demo-wheel-metal)"/><circle cx="249" cy="186" r="8" fill="#26354a"/><circle cx="249" cy="186" r="3" fill="#f3f6fb" stroke="none"/>
-                  <circle cx="493" cy="186" r="24" fill="#111821"/><circle cx="493" cy="186" r="15" fill="url(#demo-wheel-metal)"/><circle cx="493" cy="186" r="8" fill="#26354a"/><circle cx="493" cy="186" r="3" fill="#f3f6fb" stroke="none"/>
-                </g>
-                <g fill="none" stroke="#aab8ca" stroke-width="3"><path d="m241 157-20-20m20 44 38-26m224 3 11-27m-13 44-42-25"/></g>
-                <g fill="url(#demo-car-paint)" stroke="#ffd9df">
-                  <path d="M190 147h48v7h-48zm0 7h6v20h-6zM531 169h61v7h-61zm46-11h19v5h-19z"/>
-                  <path d="M219 163 238 158 258 145 300 145 333 131Q344 119 365 123l24 7 28 19 36 4 22 6 31 2 24 9 10 3 8 5-1 5-31 2-25-3-31 1-29-7-30 2-23 4-28-1-25-7-28 1-23 8-22-2-17-8-18 4-18-1z"/>
-                  <path d="m275 147 27-1 31-13 26 1 25 10-19 6-37 1-27 11h-27z" fill="#bf1f39" stroke="none"/>
-                  <path d="M338 135q11-19 29-19h12l19 18z" fill="#121d2c"/>
-                  <path d="m344 134q17-13 41-7l11 8" fill="none" stroke="#f7c8ce" stroke-width="3"/>
-                  <path d="m347 133 1-16q1-7 7-7h4l-1 22m-14-1q18-24 47-14" fill="none" stroke="#f0f3f8" stroke-linecap="round" stroke-width="4"/>
-                  <path d="M222 146v-23h7v24m299 2v-23h7v25" fill="#ff5268"/>
-                  <path d="M218 122h62v7h-62z" fill="#ff7180"/>
-                  <path d="m301 143 28-2m153 7 25 4" fill="none" stroke="#ffe4e7" stroke-width="3"/>
-                </g>
-                <text x="355" y="164" fill="#fff" font-family="monospace" font-size="6" letter-spacing="1">AERO LAB</text>
-              </g>
-              <g id="aero-shape-road" fill="#5b8fff" stroke="#d7e5ff" stroke-linejoin="round" stroke-width="2" style="display:none"><path d="M196 177h48l39-38q9-9 24-9h103q17 0 28 11l33 36 42 5v13H188v-10z"/><path d="m293 139 18-2h97q12 0 21 9l21 24H273z" fill="#172944"/><circle cx="258" cy="187" r="20" fill="#111827"/><circle cx="258" cy="187" r="9" fill="#8aa0bf"/><circle cx="491" cy="187" r="20" fill="#111827"/><circle cx="491" cy="187" r="9" fill="#8aa0bf"/></g>
-              <g id="aero-shape-truck" fill="#8dc63f" stroke="#e6f4ce" stroke-linejoin="round" stroke-width="2" style="display:none"><path d="M117 119h383v62H117z"/><path d="M500 143h94l45 37v6H500z"/><path d="M525 151h57l27 25h-84z" fill="#172944"/><circle cx="183" cy="188" r="17" fill="#111827"/><circle cx="183" cy="188" r="7" fill="#8aa0bf"/><circle cx="451" cy="188" r="17" fill="#111827"/><circle cx="451" cy="188" r="7" fill="#8aa0bf"/><circle cx="575" cy="188" r="17" fill="#111827"/><circle cx="575" cy="188" r="7" fill="#8aa0bf"/></g>
-              <path d="M650 211v-12m-5 6 5-6 5 6" fill="none" stroke="#aebdd4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><text x="663" y="211" fill="#aebdd4" font-family="monospace" font-size="10">FORWARD</text>
-            </svg>
+            <div class="aero-vehicle-stage">
+              <img id="aero-vehicle-image" src="assets/vehicles/formula-1.jpg" alt="Mercedes-AMG Formula 1 car on track at the 2023 Austrian Grand Prix" width="1280" height="720" loading="lazy" decoding="async">
+              <svg class="aero-flow-overlay" viewBox="0 0 760 428" aria-hidden="true" focusable="false">
+                <g fill="none" stroke-width="2"><path class="aero-flow-line" d="M12 42H748"/><path class="aero-flow-line" d="M12 82H748"/><path class="aero-flow-line" d="M12 122H748"/><path class="aero-flow-line" d="M12 316H748"/><path class="aero-flow-line" d="M12 356H748"/><path class="aero-flow-line" d="M12 396H748"/></g>
+              </svg>
+            </div>
             <div class="aero-scene-caption"><span id="aero-scene-label">Formula 1 · racing car</span><span>Flow direction →</span></div>
           </div>
           <div class="aero-results" aria-label="Calculated aerodynamic forces">
@@ -325,6 +267,11 @@
     </section>
     <section class="section" aria-label="The big takeaway"><div class="wrap"><div class="takeaway"><h3>The big takeaway: design is a trade-off.</h3><p>More aerodynamic grip can mean more drag. Less drag can mean less energy used, but grip, stability, cooling, regulations, cost, and practicality all matter. The best solution depends on the vehicle and its job.</p></div></div></section>
   </main>
+  <section class="photo-credits" aria-labelledby="photo-credits-title"><div class="wrap"><h2 id="photo-credits-title">Vehicle photo credits</h2><p>Photographs are reproduced under the Creative Commons Attribution-ShareAlike 4.0 license.</p><ul>
+    <li>“FIA F1 Austria 2023 Nr. 44 (2)” by <a href="https://commons.wikimedia.org/wiki/User:Lukas_Raich" target="_blank" rel="noopener noreferrer">Lukas Raich</a> · <a href="https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._44_(2).jpg" target="_blank" rel="noopener noreferrer">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+    <li>“Tesla Model S (2023) Motorworld Munich 1X7A0025” by <a href="https://commons.wikimedia.org/wiki/User:Alexander-93" target="_blank" rel="noopener noreferrer">Alexander-93</a> · <a href="https://commons.wikimedia.org/wiki/File:Tesla_Model_S_(2023)_Motorworld_Munich_1X7A0025.jpg" target="_blank" rel="noopener noreferrer">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+    <li>“Volvo FH Aero (2024)” by Lars Ardarve · <a href="https://commons.wikimedia.org/wiki/File:Volvo_FH_Aero_(2024).jpg" target="_blank" rel="noopener noreferrer">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+  </ul></div></section>
   <footer class="footer"><div class="wrap"><span>THE AERO LAB · A BEGINNER'S FIELD GUIDE</span><span>Illustrative learning model · Not an engineering prediction</span></div></footer>
   <script src="aerodynamics.js"></script>
 </body>

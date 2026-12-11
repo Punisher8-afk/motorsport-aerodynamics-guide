@@ -6,6 +6,8 @@
     f1: {
       name: "Formula 1",
       label: "Racing car",
+      image: "assets/vehicles/formula-1.jpg",
+      imageAlt: "Mercedes-AMG Formula 1 car on track at the 2023 Austrian Grand Prix",
       dragArea: 1.5,
       verticalArea: 3.1,
       explanation: "F1 wings and the floor are designed to create useful downforce as well as drag. At higher speed, the tyres are pressed harder into the track, helping cornering grip."
@@ -13,6 +15,8 @@
     road: {
       name: "Road car",
       label: "Passenger car",
+      image: "assets/vehicles/road-car.jpg",
+      imageAlt: "2023 Tesla Model S passenger car",
       dragArea: 0.65,
       verticalArea: 0.18,
       explanation: "A road car usually aims for low drag and stable handling. At highway speed, reducing drag can lower the energy needed to keep moving."
@@ -20,6 +24,8 @@
     truck: {
       name: "Commercial truck",
       label: "Heavy vehicle",
+      image: "assets/vehicles/commercial-truck.jpg",
+      imageAlt: "Volvo FH Aero commercial truck and trailer, 2024 model",
       dragArea: 5.2,
       verticalArea: -0.55,
       explanation: "A truck's larger frontal area means more air resistance in this example. Small reductions from fairings and smoother airflow can add up across many kilometres."
@@ -34,11 +40,7 @@
   const comparisonBody = lab.querySelector("#aero-comparison");
   const explanation = lab.querySelector("#aero-explanation");
   const sceneLabel = lab.querySelector("#aero-scene-label");
-  const shapeGroups = {
-    f1: lab.querySelector("#aero-shape-f1"),
-    road: lab.querySelector("#aero-shape-road"),
-    truck: lab.querySelector("#aero-shape-truck")
-  };
+  const vehicleImage = lab.querySelector("#aero-vehicle-image");
   const numberFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
   let selectedVehicle = "f1";
 
@@ -72,9 +74,11 @@
     sceneLabel.textContent = `${selected.name} · ${selected.label}`;
     lab.style.setProperty("--flow-duration", `${Math.max(1.2, 8.5 - speed / 35)}s`);
 
-    Object.entries(shapeGroups).forEach(([key, group]) => {
-      group.style.display = key === selectedVehicle ? "" : "none";
-    });
+    if (vehicleImage.dataset.vehicle !== selectedVehicle) {
+      vehicleImage.src = selected.image;
+      vehicleImage.alt = selected.imageAlt;
+      vehicleImage.dataset.vehicle = selectedVehicle;
+    }
     lab.querySelectorAll("[data-aero-vehicle]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.aeroVehicle === selectedVehicle));
     });

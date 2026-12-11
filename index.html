@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d16">
-  <meta name="description" content="A beginner-friendly motorsport aerodynamics guide. Explore drag, downforce, airflow, and an interactive Formula 1, road car, and truck demonstration.">
-  <title>The Aero Lab | Motorsport Aerodynamics, Made Clear</title>
+  <link rel="icon" href="assets/lift-and-drag-mark.svg" type="image/svg+xml">
+  <meta name="description" content="A beginner-friendly motorsport aerodynamics guide. Explore drag, downforce, airflow, and an interactive Formula 1 and road-car demonstration.">
+  <title>Lift &amp; Drag | Motorsport Aerodynamics, Made Clear</title>
   <style>
     :root {
       color-scheme: dark;
@@ -38,8 +39,11 @@
     .signal::before { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); content: ""; }
     .site-header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgb(167 187 222 / 13%); background: rgb(8 13 22 / 92%); backdrop-filter: blur(14px); }
     .header-inner { min-height: 68px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 900; letter-spacing: .08em; }
-    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #435574; border-radius: 8px; background: linear-gradient(145deg, #1d2c44, #101722); color: var(--red); font: italic 900 17px var(--sans); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: .08em; }
+    .brand-mark { display: block; width: 44px; height: auto; }
+    .brand-copy { display: grid; gap: 2px; line-height: 1.1; }
+    .brand-copy strong { color: #f7f9fc; font-size: 13px; letter-spacing: .07em; }
+    .brand-copy small { color: #6bb6ff; font: 7px/1.3 var(--mono); letter-spacing: .18em; }
     .nav { display: flex; flex-wrap: wrap; gap: clamp(14px, 2.4vw, 29px); color: #bec9d9; font-size: 11px; font-weight: 800; }
     .nav a:hover { color: var(--red); }
     .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 75% 45%, rgb(54 99 170 / 22%), transparent 44%), linear-gradient(115deg, #0d1421, #0c1524 58%, #131522); }
@@ -72,7 +76,7 @@
     .principle h3 { margin: 13px 0 7px; font-size: 17px; }
     .principle p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
     .strip { padding: 55px 0 65px; background: #0d1523; }
-    .vehicle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .vehicle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .vehicle-card { min-height: 0; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(145deg, #162238, #101722); }
     .vehicle-card-photo { position: relative; overflow: hidden; aspect-ratio: 16 / 9; margin: 0; background: #0c1421; }
     .vehicle-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
@@ -82,7 +86,7 @@
     .vehicle-card-copy > span { color: var(--red); }
     .vehicle-card h3 { margin: 10px 0 7px; font-size: 19px; }
     .vehicle-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .impact { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
     .impact article { min-height: 170px; padding: 19px; background: var(--panel); }
     .impact article > span { color: var(--blue); }
     .impact h3 { margin: 10px 0 6px; font-size: 15px; }
@@ -175,11 +179,11 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the guide</a>
-  <div class="topline"><div class="wrap"><span class="signal">THE AERO LAB · BEGINNER FIELD GUIDE</span><span>RACECRAFT / ROADCRAFT / REAL WORLD</span></div></div>
+  <div class="topline"><div class="wrap">  <span class="signal">LIFT &amp; DRAG · BEGINNER FIELD GUIDE</span><span>RACECRAFT / ROADCRAFT / REAL WORLD</span></div></div>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="The Aero Lab home"><span class="brand-mark" aria-hidden="true">A</span><span>THE AERO LAB</span></a>
-      <nav class="nav" aria-label="Main navigation"><a href="#basics">Aero basics</a><a href="#vehicles">Three vehicles</a><a href="#live-demo">Live demo</a><a href="#why-it-matters">Why it matters</a></nav>
+      <a class="brand" href="#top" aria-label="Lift and Drag home"><img class="brand-mark" src="assets/lift-and-drag-mark.svg" width="200" height="110" alt=""><span class="brand-copy"><strong>LIFT &amp; DRAG</strong><small>AERODYNAMICS</small></span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="#basics">Aero basics</a><a href="#vehicles">Two vehicles</a><a href="#live-demo">Live demo</a><a href="#why-it-matters">Why it matters</a></nav>
     </div>
   </header>
   <main id="main">
@@ -188,12 +192,12 @@
         <div class="hero-copy">
           <div class="eyebrow mono">Motorsport aerodynamics · start here</div>
           <h1 id="hero-title">See the air<br>behind <em>speed.</em></h1>
-          <p>Why do Formula 1 cars need wings? Why do ordinary cars try to slip through the air? And how can a truck save energy on the highway? Get clear, visual answers without needing an engineering degree.</p>
+          <p>Why do Formula 1 cars need wings? Why do road cars try to slip through the air? Get clear, visual answers about the trade-offs between racing grip and everyday efficiency, without needing an engineering degree.</p>
           <div class="hero-actions"><a class="button" href="#live-demo">Start the live demo <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#basics">Learn the basics first ↗</a></div>
         </div>
         <div class="hero-art">
           <div class="hero-art-inner"><img src="assets/vehicles/formula-1.jpg" alt="Mercedes-AMG Formula 1 car on track at the 2023 Austrian Grand Prix" width="1280" height="720" fetchpriority="high" decoding="async"></div>
-          <div class="hero-art-caption"><span>Mercedes-AMG · Austrian GP 2023</span><span>01 / 03</span></div>
+          <div class="hero-art-caption"><span>Mercedes-AMG · Austrian GP 2023</span><span>01 / 02</span></div>
         </div>
       </div>
     </section>
@@ -211,11 +215,10 @@
 
     <section class="strip" id="vehicles" aria-labelledby="vehicles-title">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow mono">One atmosphere · three missions</div><h2 id="vehicles-title">Different wheels.<br><em>Different goals.</em></h2></div><p>There is no single best aerodynamic shape. Engineers design around what each vehicle has to do.</p></div>
+        <div class="section-head"><div><div class="eyebrow mono">One atmosphere · two missions</div><h2 id="vehicles-title">Different wheels.<br><em>Different goals.</em></h2></div><p>There is no single best aerodynamic shape. Engineers design around what each vehicle has to do.</p></div>
         <div class="vehicle-grid">
           <article class="vehicle-card"><figure class="vehicle-card-photo"><img src="assets/vehicles/formula-1.jpg" alt="Mercedes-AMG Formula 1 car racing at the 2023 Austrian Grand Prix" width="1280" height="720" loading="lazy" decoding="async"><figcaption class="vehicle-photo-tag mono">Austrian GP · 2023</figcaption></figure><div class="vehicle-card-copy"><span class="mono">Race · Formula 1</span><h3>Make cornering grip</h3><p>Wings and the floor generate substantial downforce to help tyres handle fast turns. Teams trade some straight-line speed for grip, stability, cooling, tyre life, and overtaking chances.</p></div></article>
-          <article class="vehicle-card"><figure class="vehicle-card-photo"><img src="assets/vehicles/road-car.jpg" alt="2023 Tesla Model S passenger car" width="1280" height="720" loading="lazy" decoding="async"><figcaption class="vehicle-photo-tag mono">Road car · 2023</figcaption></figure><div class="vehicle-card-copy"><span class="mono">Road · Passenger car</span><h3>Use less energy</h3><p>Road-car shapes generally aim to reduce drag and wind noise while staying stable, safe, comfortable, and practical. A road-legal car usually does not need F1 levels of downforce.</p></div></article>
-          <article class="vehicle-card"><figure class="vehicle-card-photo"><img src="assets/vehicles/commercial-truck.jpg" alt="Volvo FH Aero commercial truck and trailer, 2024 model" width="1280" height="720" loading="lazy" decoding="async"><figcaption class="vehicle-photo-tag mono">FH Aero · 2024</figcaption></figure><div class="vehicle-card-copy"><span class="mono">Work · Commercial truck</span><h3>Save energy every mile</h3><p>A truck's tall front area meets a lot of air. Roof deflectors, trailer gaps, side skirts, and careful body design can reduce fuel or energy use over long routes. Payload, route, and weather matter too.</p></div></article>
+          <article class="vehicle-card"><figure class="vehicle-card-photo"><img src="assets/vehicles/road-car.jpg" alt="Audi A6 Allroad Quattro C8 passenger car" width="1280" height="720" loading="lazy" decoding="async"><figcaption class="vehicle-photo-tag mono">Audi A6 Allroad · C8</figcaption></figure><div class="vehicle-card-copy"><span class="mono">Road · Passenger car</span><h3>Use less energy</h3><p>Road-car shapes generally aim to reduce drag and wind noise while staying stable, safe, comfortable, and practical. A road-legal car usually does not need F1 levels of downforce.</p></div></article>
         </div>
       </div>
     </section>
@@ -224,12 +227,11 @@
       <div class="wrap">
         <div class="section-head"><div><div class="eyebrow mono">Interactive · change one thing at a time</div><h2 id="demo-title">Put the air<br><em>to the test.</em></h2></div><p>Select a vehicle and adjust its speed. Watch the vehicle photo and airflow change, then compare how the simple model's force estimates respond.</p></div>
         <div class="aero-demo" id="aero-live-demo">
-          <div class="aero-demo-heading"><div><span class="mono">The airflow simulator</span><h3>Change the speed. Feel the air.</h3></div><p>The moving streamlines are a visual aid. Read the model notes below before treating the estimates as real-world values.</p></div>
+          <div class="aero-demo-heading"><div><span class="mono">The airflow simulator</span><h3>Change the speed. Feel the air.</h3></div><p>Flow paths change with the selected vehicle and are illustrative, not measured airflow. Read the model notes before treating the estimates as real-world values.</p></div>
           <div class="aero-demo-controls">
             <div class="aero-control" role="group" aria-label="Choose a vehicle"><span>Vehicle</span><div class="aero-vehicle-choices">
               <button class="aero-choice" type="button" data-aero-vehicle="f1" aria-pressed="true">Formula 1</button>
               <button class="aero-choice" type="button" data-aero-vehicle="road" aria-pressed="false">Road car</button>
-              <button class="aero-choice" type="button" data-aero-vehicle="truck" aria-pressed="false">Commercial truck</button>
             </div></div>
             <label class="aero-control" for="aero-speed">Vehicle speed<span class="aero-speed-row"><input id="aero-speed" type="range" min="40" max="240" step="5" value="120"><output class="aero-speed-output" id="aero-speed-value" for="aero-speed">120 km/h</output></span></label>
           </div>
@@ -237,7 +239,20 @@
             <div class="aero-vehicle-stage">
               <img id="aero-vehicle-image" src="assets/vehicles/formula-1.jpg" alt="Mercedes-AMG Formula 1 car on track at the 2023 Austrian Grand Prix" width="1280" height="720" loading="lazy" decoding="async">
               <svg class="aero-flow-overlay" viewBox="0 0 760 428" aria-hidden="true" focusable="false">
-                <g fill="none" stroke-width="2"><path class="aero-flow-line" d="M12 42H748"/><path class="aero-flow-line" d="M12 82H748"/><path class="aero-flow-line" d="M12 122H748"/><path class="aero-flow-line" d="M12 316H748"/><path class="aero-flow-line" d="M12 356H748"/><path class="aero-flow-line" d="M12 396H748"/></g>
+                <g id="flow-f1" fill="none" stroke-width="2">
+                  <path class="aero-flow-line" d="M12 143C122 143 174 133 238 116C293 102 334 82 395 82C466 82 500 107 558 124C627 144 690 144 748 139"/>
+                  <path class="aero-flow-line" d="M12 178C134 178 185 169 245 151C303 133 342 118 396 119C454 120 490 147 548 164C618 185 681 184 748 178"/>
+                  <path class="aero-flow-line" d="M12 239C138 239 186 239 243 247C303 256 347 265 401 263C460 261 502 246 557 234C627 219 687 224 748 235"/>
+                  <path class="aero-flow-line" d="M12 294C136 294 183 289 241 282C304 274 345 279 402 284C466 290 512 298 565 300C633 301 690 291 748 284"/>
+                  <path class="aero-flow-line" d="M502 165C565 154 599 166 644 181C686 194 714 190 748 184"/>
+                </g>
+                <g id="flow-road" fill="none" stroke-width="2" style="display:none">
+                  <path class="aero-flow-line" d="M12 104C118 104 169 101 226 92C287 83 337 84 393 86C476 90 531 101 589 111C649 121 699 121 748 118"/>
+                  <path class="aero-flow-line" d="M12 141C118 141 168 136 226 128C291 119 339 120 398 123C475 127 528 139 590 150C648 160 699 160 748 157"/>
+                  <path class="aero-flow-line" d="M12 193C111 193 167 190 229 183C291 176 342 177 399 180C473 183 527 195 590 206C652 217 704 216 748 212"/>
+                  <path class="aero-flow-line" d="M12 270C122 270 177 266 235 270C300 274 344 283 403 286C477 290 533 281 592 272C650 263 702 263 748 268"/>
+                  <path class="aero-flow-line" d="M12 312C122 312 174 308 233 311C296 314 347 321 407 323C481 325 535 316 593 307C653 298 703 300 748 306"/>
+                </g>
               </svg>
             </div>
             <div class="aero-scene-caption"><span id="aero-scene-label">Formula 1 · racing car</span><span>Flow direction →</span></div>
@@ -249,7 +264,7 @@
           </div>
           <p class="aero-demo-explain" id="aero-explanation">Higher speed makes aerodynamic forces grow quickly. F1's wings and floor are designed to create useful downforce as well as drag.</p>
           <div class="aero-table-wrap" id="aero-comparison-panel"><table class="aero-table"><caption class="sr-only">Illustrative aerodynamic comparison at the selected speed</caption><thead><tr><th scope="col">Example vehicle</th><th scope="col">Drag force</th><th scope="col">Power vs. drag</th><th scope="col">Vertical force</th></tr></thead><tbody id="aero-comparison"></tbody></table></div>
-          <p class="aero-model-note"><strong>Illustrative model, not CFD:</strong> example drag-area inputs (Cd × frontal area) are 1.5 m² for the F1 car, 0.65 m² for the road car, and 5.2 m² for the truck. Signed vertical-force areas are simplified examples, not measured vehicle data. Assumes still air at 1.225 kg/m³, level ground, and constant speed; real results vary with vehicle setup, wind, ride height, cooling, tyres, payload, and road conditions.</p>
+          <p class="aero-model-note"><strong>Illustrative model, not CFD:</strong> example drag-area inputs (Cd × frontal area) are 1.5 m² for the F1 car and 0.65 m² for the road car. Signed vertical-force areas are simplified examples, not measured vehicle data. Assumes still air at 1.225 kg/m³, level ground, and constant speed; real results vary with vehicle setup, wind, ride height, cooling, tyres, and road conditions.</p>
         </div>
         <div class="formula"><strong>The simple model</strong><br>Drag force = ½ × air density × drag area × speed²<br>Power needed = drag force × speed<br>So, doubling speed gives about <strong>4× the drag</strong> and <strong>8× the power</strong> needed to push through the air.</div>
       </div>
@@ -261,7 +276,6 @@
         <div class="impact">
           <article><span class="mono">On track</span><h3>Grip, lap time &amp; passing</h3><p>Downforce can help a race car corner and brake. Drag limits straight-line speed. Turbulent wake affects the car following, so teams tune the balance around the circuit.</p></article>
           <article><span class="mono">On the road</span><h3>Energy, noise &amp; stability</h3><p>At highway speeds, air resistance is a major part of the energy needed to keep a car moving. A carefully shaped body can help reduce consumption and wind noise.</p></article>
-          <article><span class="mono">On a route</span><h3>Fuel, payload &amp; cost</h3><p>Commercial fleets travel long distances, so small aerodynamic improvements can add up. Engineers must balance them with cargo, visibility, maintenance, weather, and safety.</p></article>
         </div>
       </div>
     </section>
@@ -269,10 +283,9 @@
   </main>
   <section class="photo-credits" aria-labelledby="photo-credits-title"><div class="wrap"><h2 id="photo-credits-title">Vehicle photo credits</h2><p>Photographs are reproduced under the Creative Commons Attribution-ShareAlike 4.0 license.</p><ul>
     <li>“FIA F1 Austria 2023 Nr. 44 (2)” by <a href="https://commons.wikimedia.org/wiki/User:Lukas_Raich" target="_blank" rel="noopener noreferrer">Lukas Raich</a> · <a href="https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2023_Nr._44_(2).jpg" target="_blank" rel="noopener noreferrer">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
-    <li>“Tesla Model S (2023) Motorworld Munich 1X7A0025” by <a href="https://commons.wikimedia.org/wiki/User:Alexander-93" target="_blank" rel="noopener noreferrer">Alexander-93</a> · <a href="https://commons.wikimedia.org/wiki/File:Tesla_Model_S_(2023)_Motorworld_Munich_1X7A0025.jpg" target="_blank" rel="noopener noreferrer">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
-    <li>“Volvo FH Aero (2024)” by Lars Ardarve · <a href="https://commons.wikimedia.org/wiki/File:Volvo_FH_Aero_(2024).jpg" target="_blank" rel="noopener noreferrer">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+    <li>“Audi A6 Allroad Quattro C8 1X7A0301” by <a href="https://commons.wikimedia.org/wiki/User:Alexander-93" target="_blank" rel="noopener noreferrer">Alexander Migl</a> · <a href="https://commons.wikimedia.org/wiki/File:Audi_A6_Allroad_Quattro_C8_1X7A0301.jpg" target="_blank" rel="noopener noreferrer">source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
   </ul></div></section>
-  <footer class="footer"><div class="wrap"><span>THE AERO LAB · A BEGINNER'S FIELD GUIDE</span><span>Illustrative learning model · Not an engineering prediction</span></div></footer>
+  <footer class="footer"><div class="wrap"><span>LIFT &amp; DRAG · A BEGINNER'S FIELD GUIDE</span><span>Illustrative learning model · Not an engineering prediction</span></div></footer>
   <script src="aerodynamics.js"></script>
 </body>
 </html>

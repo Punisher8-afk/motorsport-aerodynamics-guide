@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="110" viewBox="0 0 200 110" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Lift and Drag airflow mark</title>
+  <path d="M4 30 C50 28 70 8 110 8 C150 8 176 24 196 30" fill="none" stroke="#6BB6FF" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M4 46 C40 44 62 22 104 22 C146 22 172 40 196 48" fill="none" stroke="#6BB6FF" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M28 60 C34 42 70 34 104 36 C140 38 166 52 186 62 C160 64 120 68 88 68 C58 68 32 68 28 60Z" fill="#FFFFFF"/>
+  <path d="M4 82 C50 84 120 86 196 74" fill="none" stroke="#6BB6FF" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="27" cy="60" r="6" fill="#FF8A3D"/>
+</svg>

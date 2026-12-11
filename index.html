@@ -179,20 +179,52 @@
         <div class="hero-art" role="img" aria-label="Illustration of airflow passing over a Formula 1 racing car">
           <div class="hero-art-inner">
             <svg viewBox="0 0 680 300" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="hero-car-paint" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ff6475"/>
+                  <stop offset=".48" stop-color="#f12c48"/>
+                  <stop offset="1" stop-color="#a91631"/>
+                </linearGradient>
+                <linearGradient id="hero-wheel-metal" x1="0" x2="1">
+                  <stop stop-color="#66768d"/>
+                  <stop offset=".5" stop-color="#d5deeb"/>
+                  <stop offset="1" stop-color="#71819a"/>
+                </linearGradient>
+              </defs>
               <g fill="none" stroke-width="2">
-                <path d="M25 67H655M25 95H655M25 123H655M25 151H655" stroke="#70a0ff" stroke-dasharray="4 12"/>
-                <path d="M25 180H655" stroke="#83dbc4" stroke-dasharray="4 12"/>
+                <path d="M25 62H655M25 91H655M25 120H655M25 149H655" stroke="#70a0ff" stroke-dasharray="4 12"/>
+                <path d="M25 178H655" stroke="#83dbc4" stroke-dasharray="4 12"/>
               </g>
-              <path d="M80 225h520" stroke="#465977" stroke-dasharray="5 9" stroke-width="2"/>
-              <g fill="#ff4058" stroke="#ffe0e4" stroke-linejoin="round" stroke-width="2">
-                <path d="M145 192h82l45-30 98-5 60 21 41 3 22 11h14v10H137v-8z"/>
-                <path d="m281 161 24-28h41l22 24m-110 8h183" fill="#b9233d"/>
-                <path d="M141 176h44v8h-44zm349 3h54v8h-54z"/>
-                <circle cx="215" cy="200" r="20" fill="#111827"/><circle cx="215" cy="200" r="9" fill="#8aa0bf"/>
-                <circle cx="442" cy="200" r="20" fill="#111827"/><circle cx="442" cy="200" r="9" fill="#8aa0bf"/>
+              <path d="M70 231H610" stroke="#465977" stroke-dasharray="5 9" stroke-width="2"/>
+              <g stroke="#8292a8" stroke-width="2">
+                <circle cx="229" cy="204" r="29" fill="#111821"/>
+                <circle cx="229" cy="204" r="19" fill="url(#hero-wheel-metal)"/>
+                <circle cx="229" cy="204" r="11" fill="#26354a"/>
+                <circle cx="229" cy="204" r="4" fill="#f3f6fb" stroke="none"/>
+                <circle cx="493" cy="204" r="27" fill="#111821"/>
+                <circle cx="493" cy="204" r="18" fill="url(#hero-wheel-metal)"/>
+                <circle cx="493" cy="204" r="10" fill="#26354a"/>
+                <circle cx="493" cy="204" r="4" fill="#f3f6fb" stroke="none"/>
               </g>
-              <text x="33" y="46" fill="#aebdd4" font-family="monospace" font-size="10" letter-spacing="2">AIRFLOW IN</text>
-              <text x="516" y="257" fill="#aebdd4" font-family="monospace" font-size="10" letter-spacing="2">TRACK OUT</text>
+              <g stroke="#ffd9df" stroke-linejoin="round" stroke-width="2">
+                <path d="M220 174 200 157m19 37 44-27m221 10 10-29m-13 39-48-25" fill="none" stroke="#aab8ca" stroke-width="3"/>
+                <path d="M212 161v-18h8v24m300 0v-24h8v29" fill="#dc2944"/>
+                <path d="M132 154h77v9h-77zM128 163h7v24h-7z" fill="#d92742"/>
+                <path d="M191 184 218 178 239 168 277 167 313 151 339 132Q350 124 369 128L395 135 423 157 458 162 481 167 516 169 548 178 565 181 575 185 576 191 545 193 515 189 480 189 452 183 417 183 393 187 363 188 341 183 310 184 282 191 255 191 239 183 217 188 191 189Z" fill="url(#hero-car-paint)"/>
+                <path d="m267 169 39-3 32-13 31 1 32 10-21 7-44 1-27 12h-38z" fill="#bf1f39" stroke="none"/>
+                <path d="M340 151q11-20 29-20h15l19 20z" fill="#121d2c"/>
+                <path d="M346 150q17-13 43-7l10 9" fill="none" stroke="#f7c8ce" stroke-width="3"/>
+                <path d="m348 149 2-17q1-7 8-7h4l-2 23m-17-1q20-26 48-15" fill="none" stroke="#f0f3f8" stroke-linecap="round" stroke-width="4"/>
+                <path d="m374 138 5-12h14l8 13" fill="#e2e8f0"/>
+                <path d="M146 154v-28h7v29m49 0v-18h7v18" fill="#ff5268"/>
+                <path d="M141 125h74v8h-74zm398 61 49-3v7h-49zm12-12h38v5h-38z" fill="#ff7180"/>
+                <path d="m165 175 24-2m286-6 28 5" fill="none" stroke="#ffe4e7" stroke-width="3"/>
+              </g>
+              <g fill="#d8e2f0" font-family="monospace" font-size="8" letter-spacing="1.5">
+                <text x="284" y="179">AERO LAB</text>
+              </g>
+              <text x="33" y="42" fill="#aebdd4" font-family="monospace" font-size="10" letter-spacing="2">AIRFLOW IN</text>
+              <text x="516" y="258" fill="#aebdd4" font-family="monospace" font-size="10" letter-spacing="2">TRACK OUT</text>
             </svg>
           </div>
           <div class="hero-art-caption"><span>Air is invisible. Its effects are not.</span><span>01 / 03</span></div>
@@ -239,7 +271,29 @@
             <svg viewBox="0 0 760 250" aria-hidden="true" focusable="false">
               <g fill="none" stroke-width="2"><path class="aero-flow-line" d="M12 47H748"/><path class="aero-flow-line" d="M12 78H748"/><path class="aero-flow-line" d="M12 109H748"/><path class="aero-flow-line" d="M12 140H748"/></g>
               <path class="aero-ground" d="M20 205H740" fill="none" stroke-width="2"/>
-              <g id="aero-shape-f1" fill="#ff5261" stroke="#ffe0e4" stroke-linejoin="round" stroke-width="2"><path d="M190 179h82l45-30 98-5 60 21 41 3 22 11h14v10H182v-8z"/><path d="m326 148 24-28h41l22 24m-110 8h183" fill="#b9233d"/><path d="M186 163h44v8h-44zm349 3h54v8h-54z"/><circle cx="260" cy="187" r="20" fill="#111827"/><circle cx="260" cy="187" r="9" fill="#8aa0bf"/><circle cx="487" cy="187" r="20" fill="#111827"/><circle cx="487" cy="187" r="9" fill="#8aa0bf"/></g>
+              <defs>
+                <linearGradient id="demo-car-paint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff6475"/><stop offset=".5" stop-color="#f12c48"/><stop offset="1" stop-color="#a91631"/></linearGradient>
+                <linearGradient id="demo-wheel-metal" x1="0" x2="1"><stop stop-color="#66768d"/><stop offset=".5" stop-color="#d5deeb"/><stop offset="1" stop-color="#71819a"/></linearGradient>
+              </defs>
+              <g id="aero-shape-f1" stroke-linejoin="round" stroke-width="2">
+                <g stroke="#8292a8">
+                  <circle cx="249" cy="186" r="25" fill="#111821"/><circle cx="249" cy="186" r="16" fill="url(#demo-wheel-metal)"/><circle cx="249" cy="186" r="8" fill="#26354a"/><circle cx="249" cy="186" r="3" fill="#f3f6fb" stroke="none"/>
+                  <circle cx="493" cy="186" r="24" fill="#111821"/><circle cx="493" cy="186" r="15" fill="url(#demo-wheel-metal)"/><circle cx="493" cy="186" r="8" fill="#26354a"/><circle cx="493" cy="186" r="3" fill="#f3f6fb" stroke="none"/>
+                </g>
+                <g fill="none" stroke="#aab8ca" stroke-width="3"><path d="m241 157-20-20m20 44 38-26m224 3 11-27m-13 44-42-25"/></g>
+                <g fill="url(#demo-car-paint)" stroke="#ffd9df">
+                  <path d="M190 147h48v7h-48zm0 7h6v20h-6zM531 169h61v7h-61zm46-11h19v5h-19z"/>
+                  <path d="M219 163 238 158 258 145 300 145 333 131Q344 119 365 123l24 7 28 19 36 4 22 6 31 2 24 9 10 3 8 5-1 5-31 2-25-3-31 1-29-7-30 2-23 4-28-1-25-7-28 1-23 8-22-2-17-8-18 4-18-1z"/>
+                  <path d="m275 147 27-1 31-13 26 1 25 10-19 6-37 1-27 11h-27z" fill="#bf1f39" stroke="none"/>
+                  <path d="M338 135q11-19 29-19h12l19 18z" fill="#121d2c"/>
+                  <path d="m344 134q17-13 41-7l11 8" fill="none" stroke="#f7c8ce" stroke-width="3"/>
+                  <path d="m347 133 1-16q1-7 7-7h4l-1 22m-14-1q18-24 47-14" fill="none" stroke="#f0f3f8" stroke-linecap="round" stroke-width="4"/>
+                  <path d="M222 146v-23h7v24m299 2v-23h7v25" fill="#ff5268"/>
+                  <path d="M218 122h62v7h-62z" fill="#ff7180"/>
+                  <path d="m301 143 28-2m153 7 25 4" fill="none" stroke="#ffe4e7" stroke-width="3"/>
+                </g>
+                <text x="355" y="164" fill="#fff" font-family="monospace" font-size="6" letter-spacing="1">AERO LAB</text>
+              </g>
               <g id="aero-shape-road" fill="#5b8fff" stroke="#d7e5ff" stroke-linejoin="round" stroke-width="2" style="display:none"><path d="M196 177h48l39-38q9-9 24-9h103q17 0 28 11l33 36 42 5v13H188v-10z"/><path d="m293 139 18-2h97q12 0 21 9l21 24H273z" fill="#172944"/><circle cx="258" cy="187" r="20" fill="#111827"/><circle cx="258" cy="187" r="9" fill="#8aa0bf"/><circle cx="491" cy="187" r="20" fill="#111827"/><circle cx="491" cy="187" r="9" fill="#8aa0bf"/></g>
               <g id="aero-shape-truck" fill="#8dc63f" stroke="#e6f4ce" stroke-linejoin="round" stroke-width="2" style="display:none"><path d="M117 119h383v62H117z"/><path d="M500 143h94l45 37v6H500z"/><path d="M525 151h57l27 25h-84z" fill="#172944"/><circle cx="183" cy="188" r="17" fill="#111827"/><circle cx="183" cy="188" r="7" fill="#8aa0bf"/><circle cx="451" cy="188" r="17" fill="#111827"/><circle cx="451" cy="188" r="7" fill="#8aa0bf"/><circle cx="575" cy="188" r="17" fill="#111827"/><circle cx="575" cy="188" r="7" fill="#8aa0bf"/></g>
               <path d="M650 211v-12m-5 6 5-6 5 6" fill="none" stroke="#aebdd4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><text x="663" y="211" fill="#aebdd4" font-family="monospace" font-size="10">FORWARD</text>

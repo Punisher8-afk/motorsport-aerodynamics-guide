@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="An illuminated wind tunnel test section">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#000000"/><stop offset=".62" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <linearGradient id="ceiling" x2="0" y2="1"><stop stop-color="#000000"/><stop offset=".5" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#000000"/><stop offset=".16" stop-color="#000000"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#CFE7FF" stop-opacity=".95"/><stop offset="1" stop-color="#8FB8DB" stop-opacity=".15"/></linearGradient>
+    <pattern id="fine-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6BB6FF" stroke-opacity=".24" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#wall)"/>
+  <path d="M0 0H1280V80L1220 112H60L0 80Z" fill="url(#ceiling)"/>
+  <path d="M0 80L60 112H1220L1280 80V504H0Z" fill="url(#wall)"/>
+  <path d="M0 116L170 164M1280 116L1110 164" fill="none" stroke="#7BA6C8" stroke-opacity=".48" stroke-width="3"/>
+  <path d="M0 504H1280V720H0Z" fill="url(#floor)"/>
+  <rect x="60" y="112" width="1160" height="392" fill="url(#fine-grid)"/>
+  <path d="M60 112V504M1220 112V504" fill="none" stroke="#7897B5" stroke-opacity=".45" stroke-width="2"/>
+  <g fill="url(#light)" opacity=".8">
+    <path d="M70 91H330L360 106H102Z"/><path d="M390 91H650L680 106H420Z"/><path d="M710 91H970L1000 106H740Z"/><path d="M1030 91H1210L1180 106H1060Z"/>
+  </g>
+  <g stroke="#86A9C9" stroke-opacity=".22" stroke-width="2">
+    <path d="M78 20V111M210 27V148M380 30V154M555 30V154M730 30V154M905 30V154M1080 27V148M1202 20V111"/>
+    <path d="M0 77H1280M0 112H1280M0 504H1280"/>
+  </g>
+  <g fill="#6BB6FF" fill-opacity=".34">
+    <circle cx="105" cy="130" r="3"/><circle cx="145" cy="130" r="3"/><circle cx="185" cy="130" r="3"/><circle cx="225" cy="130" r="3"/>
+    <circle cx="1055" cy="130" r="3"/><circle cx="1095" cy="130" r="3"/><circle cx="1135" cy="130" r="3"/><circle cx="1175" cy="130" r="3"/>
+  </g>
+  <g stroke="#7898B8" stroke-opacity=".28" stroke-width="2">
+    <path d="M0 523H1280M0 557H1280M0 601H1280M0 659H1280"/>
+    <path d="M640 504L40 720M640 504L210 720M640 504L390 720M640 504L890 720M640 504L1070 720M640 504L1240 720"/>
+  </g>
+  <path d="M0 506H1280" stroke="#7694B1" stroke-opacity=".65" stroke-width="5"/>
+  <path d="M0 512H1280" stroke="#D1E6FA" stroke-opacity=".3" stroke-width="2"/>
+  <g transform="translate(40 43)" font-family="Arial,sans-serif">
+    <rect width="166" height="28" rx="4" fill="#14253A" fill-opacity=".96"/>
+    <circle cx="14" cy="14" r="4" fill="#e8590c"/>
+    <text x="27" y="18" fill="#fff" font-size="11" font-weight="700" letter-spacing="1.7">WIND TUNNEL / TEST</text>
+  </g>
+</svg>
